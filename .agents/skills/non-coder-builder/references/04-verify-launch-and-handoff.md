@@ -25,15 +25,27 @@ State explicitly what was tested, what passed, and **what could not be tested** 
 
 ---
 
-## 2. Pre-Launch Safety & Cost Gate (Stage 5)
+## 2. Pre-Launch Safety, Ownership & Cost Gate (Stage 5)
 
 **Never deploy to production or publish externally on an implicit assumption.** Before any live launch, walk through [LAUNCH_CHECKLIST.md](../templates/LAUNCH_CHECKLIST.md) with the PO:
 
 1. **Secrets & Privacy Audit:** No API keys, passwords, or private test data in code or public repos; `.env` excluded.
-2. **Cost & Abuse Guardrails:** Spending caps/billing alerts set on AI or cloud APIs; basic rate limits or auth on expensive endpoints so bots cannot drain the PO's wallet.
-3. **Error & Backup Plan:** Friendly error pages; database/data backup plan if real user data is stored.
-4. **Rollback Plan:** Clear way to revert to the previous version or take the site offline in under 2 minutes if something breaks live.
-5. **Explicit Go-Live Sign-Off:** Present the completed checklist and ask for clear approval before running deploy commands.
+2. **Account Ownership Rule:** Domain, hosting, code repository, and API accounts **must be registered under the Product Owner's own email** so they retain full ownership and billing control.
+3. **Cost & Abuse Guardrails:** Spending caps/billing alerts set on AI or cloud APIs; basic rate limits or auth on expensive endpoints so bots cannot drain the PO's wallet.
+4. **Legal & Privacy Flag:** If the product collects personal data (emails, names, accounts) or processes payments, remind the PO to check local data-protection and payment obligations (e.g., privacy policy, consent, processor rules). *Note: this is a practical reminder, not legal advice.*
+5. **Error & Backup Plan:** Friendly error pages; database/data backup plan if real user data is stored.
+6. **Rollback Plan:** Clear way to revert to the previous version or take the site offline in under 2 minutes if something breaks live.
+7. **Post-Launch Self-Edit & Data Export:** Show the PO where to make simple text/content edits themselves and how to export/back up their data (e.g., CSV/JSON or database export) without developer lock-in.
+8. **Explicit Go-Live Sign-Off:** Present the completed checklist and ask for clear approval before running deploy commands.
+
+### Guided Go-Live Basics
+When the PO is ready to publish:
+- **Free-Tier Hosting Options:** Recommend the simplest zero/low-maintenance free tier that fits (e.g., GitHub Pages, Cloudflare Pages, Netlify, or Vercel for static/web apps; Render or Railway free/starter tiers for small backends) and note free-tier limits.
+- **Custom Domain, DNS & SSL (Plain Steps):**
+  1. Buy the domain under the PO's own registrar account.
+  2. Add the domain in the hosting dashboard and copy the exact DNS records (`A` or `CNAME`).
+  3. Paste those records into the registrar's DNS settings and wait for automatic HTTPS/SSL (`https://`) to activate.
+- **Verify the Live URL:** After deployment, open the live URL, test the main happy path, and confirm HTTPS works with no console or certificate errors.
 
 ---
 

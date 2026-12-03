@@ -38,6 +38,10 @@ The original `File hướng dẫn Ai làm việc với non coder.txt` (Adaptive 
     │   ├── DECISIONS.md
     │   ├── LAUNCH_CHECKLIST.md
     │   └── HANDOFF.md
+    ├── examples/                              # End-to-end sample session
+    │   └── mini-session.md
+    ├── tests/                                 # Script unit tests
+    │   └── test_scripts.py
     └── scripts/                               # 2 Python helper scripts
         ├── init_project_docs.py               # Safely initialize project docs (never overwrites)
         └── validate_skill.py                  # Validate skill structure, frontmatter, and links
@@ -61,6 +65,16 @@ Copy `.agents/` and [AGENTS.md](./AGENTS.md) into the root folder of your new pr
 Copy the `non-coder-builder` folder into:
 - **Antigravity / Cross-Platform:** `~/.gemini/config/skills/non-coder-builder/` (or `~/.agents/skills/non-coder-builder/`)
 - **Claude Code:** `~/.claude/skills/non-coder-builder/`
+
+### Quick Start for Web Chat (ChatGPT / Claude / Gemini)
+If you are using a browser-based AI chat without local file access, paste this starter prompt into a new chat along with your idea (and optionally upload `SKILL.md`):
+
+```text
+Act as my non-coder product partner. Speak in plain English (no unexplained jargon).
+Before writing any code, ask me at most 5 short questions about who this is for, the main goal, and my preferred visual style.
+Then propose the simplest v1 (Must-Have vs. Later vs. Non-Goals), flag any recurring costs or API keys upfront, and build one small visual preview I can review first.
+Here is my idea: [describe your idea]
+```
 
 ---
 
@@ -101,6 +115,10 @@ You don't need to memorize commands—just ask the AI to run them, or run them d
    - Full (`PROJECT_STATE.md`, `PRODUCT_SPEC.md`, `DECISIONS.md`, `LAUNCH_CHECKLIST.md`):
      ```bash
      python .agents/skills/non-coder-builder/scripts/init_project_docs.py --mode full --project-name "My Project"
+     ```
+   - Handoff (`HANDOFF.md` only, for transferring to another AI tool):
+     ```bash
+     python .agents/skills/non-coder-builder/scripts/init_project_docs.py --mode handoff --project-name "My Project"
      ```
    *(Existing files are **never overwritten** unless you pass `--force`.)*
 

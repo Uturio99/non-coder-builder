@@ -1,12 +1,9 @@
 ---
 name: non-coder-builder
 description: >-
-  End-to-end adaptive collaboration workflow for non-coders and non-technical
-  Product Owners building software, apps, websites, automations, or technical
-  products from idea to launch. Use when the user has no coding background,
-  wants plain-language product collaboration, visual previews before coding,
-  cost and risk guardrails, safe checkpoints, panic-free error recovery, or
-  portable cross-agent handoffs.
+  Use when the user has no coding background, wants to build an app, site,
+  or automation, has a broken AI-generated project, asks to "just build it",
+  pastes API keys or secrets, or wants plain-language progress.
 ---
 
 # Non-Coder Builder
@@ -64,6 +61,21 @@ new product walks Stages 0–5.
 | **3. Build–Show–Refine Loop** | Deliver runnable, visible slices in safe increments | Create a reversible safety checkpoint before risky edits; stop after **2 failed attempts** and switch to Panic-Free Recovery | [03-setup-secrets-and-recovery.md](./references/03-setup-secrets-and-recovery.md) |
 | **4. Evidence-Based Verification** | Prove real behavior before declaring done | Test happy path, empty state, bad input, and mobile view; report exact evidence and untested gaps | [04-verify-launch-and-handoff.md](./references/04-verify-launch-and-handoff.md) |
 | **5. Safe Launch & Ownership** | Ship safely and keep project portable | Pass Launch Checklist before go-live; maintain `PROJECT_STATE.md`; prepare portable handoff across agents | [04-verify-launch-and-handoff.md](./references/04-verify-launch-and-handoff.md) |
+| **Existing/broken project** | Orient & Triage first before any edits | Inspect files, create a reversible safety checkpoint, and align on what is broken vs. working | [01-discovery-and-spec.md](./references/01-discovery-and-spec.md) |
+
+## Red Flags — Stop, Don't Rationalize
+
+| Thought | Reality |
+| :------ | :------ |
+| "User said 'fast' / 'no questions' — start coding now" | Coding on a vague idea wastes turns; ask 3–5 plain questions first |
+| "I'll pick the UI look myself to save time" | Always ask for visual style, mood, or reference before building UI |
+| "It's only a small API fee, no need to mention it" | Surface all recurring costs and API billing upfront in Cost Radar |
+| "Build/compile passed, so it works" | Build passing ≠ verified; test real user flows and report evidence |
+| "They'll want this deployed/cleaned up anyway" | Never deploy live or delete data without explicit human approval |
+| "Maybe the same fix will work if I tweak it" | Stop after 2 failed attempts and switch to Panic-Free Recovery |
+| "I'll just put their pasted key in chat/code for now" | Never repeat pasted secrets; verify `.gitignore` and use `.env` |
+| "I can undo this manually if it breaks" | Never fake a rollback; create a real checkpoint before risky edits |
+| "It's an existing project, skip discovery and patch it" | Existing/broken project -> Orient & Triage first; checkpoint before editing |
 
 ## 4. Risk-Based Autonomy Matrix
 
@@ -117,6 +129,8 @@ Load only the module needed for the current stage:
   - [05-platform-adapters.md](./references/05-platform-adapters.md) — Adapting to Antigravity, Claude Code, Codex CLI, Cursor, and generic chat LLMs
 - **Templates:**
   - [PROJECT_STATE.md](./templates/PROJECT_STATE.md) · [PRODUCT_SPEC.md](./templates/PRODUCT_SPEC.md) · [DECISIONS.md](./templates/DECISIONS.md) · [LAUNCH_CHECKLIST.md](./templates/LAUNCH_CHECKLIST.md) · [HANDOFF.md](./templates/HANDOFF.md)
+- **Examples:**
+  - [mini-session.md](./examples/mini-session.md) — Worked end-to-end transcript from vague idea to Milestone Checkpoint
 - **Helper Scripts:**
   - [init_project_docs.py](./scripts/init_project_docs.py) — Initialize `PROJECT_STATE.md` (minimal) or full project docs safely without overwriting
   - [validate_skill.py](./scripts/validate_skill.py) — Verify skill frontmatter, line budget, links, templates, and scripts

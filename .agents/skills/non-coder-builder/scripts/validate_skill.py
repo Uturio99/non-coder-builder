@@ -25,6 +25,7 @@ REQUIRED_SCRIPTS = (
 )
 
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+FENCE_RE = re.compile(r"```[\s\S]*?```")
 
 
 def parse_frontmatter(text: str) -> dict[str, str]:
@@ -63,7 +64,7 @@ def parse_frontmatter(text: str) -> dict[str, str]:
 
 def check_relative_links(md_file: Path) -> list[str]:
     errors: list[str] = []
-    content = md_file.read_text(encoding="utf-8")
+    content = FENCE_RE.sub("", md_file.read_text(encoding="utf-8"))
     for match in LINK_RE.finditer(content):
         target = match.group(1).strip()
         if not (target.startswith("./") or target.startswith("../")):
@@ -102,9 +103,14 @@ def main() -> int:
     elif line_count > WARN_LINES:
         warnings.append(f"SKILL.md has {line_count} lines (recommended <= {WARN_LINES}).")
 
-    md_files = [SKILL_MD] + sorted((SKILL_ROOT / "references").glob("*.md"))
-    if len(md_files) <= 1:
+    ref_files = sorted((SKILL_ROOT / "references").glob("*.md"))
+    if not ref_files:
         errors.append("No reference markdown files found in references/.")
+
+    examples_dir = SKILL_ROOT / "examples"
+    example_files = sorted(examples_dir.glob("*.md")) if examples_dir.is_dir() else []
+
+    md_files = [SKILL_MD] + ref_files + example_files
 
     root_docs: list[Path] = []
     if len(SKILL_ROOT.parents) >= 3 and SKILL_ROOT.parents[1].name in (
@@ -142,7 +148,8 @@ def main() -> int:
 
     print(
         f"PASS: non-coder-builder validated "
-        f"({line_count} lines in SKILL.md, {len(md_files) - 1} references, "
+        f"({line_count} lines in SKILL.md, {len(ref_files)} references, "
+        f"{len(example_files)} examples, "
         f"{len(REQUIRED_TEMPLATES)} templates, {len(REQUIRED_SCRIPTS)} scripts, "
         f"{len(root_docs)} root docs)."
     )

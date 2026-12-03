@@ -16,6 +16,7 @@ MODE_FILES = {
         "DECISIONS.md",
         "LAUNCH_CHECKLIST.md",
     ],
+    "handoff": ["HANDOFF.md"],
 }
 
 
@@ -30,9 +31,9 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--mode",
-        choices=("minimal", "full"),
+        choices=("minimal", "full", "handoff"),
         default="minimal",
-        help="minimal = PROJECT_STATE.md only; full = state, spec, decisions, launch checklist.",
+        help="minimal = PROJECT_STATE.md only; full = state, spec, decisions, launch checklist; handoff = HANDOFF.md only.",
     )
     parser.add_argument(
         "--project-name",

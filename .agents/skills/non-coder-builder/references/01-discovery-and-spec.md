@@ -24,6 +24,21 @@ Non-coders often describe a 10-feature dream product at once. Immediately organi
 - **v2 / Later (Nice-to-Have):** Great ideas parked safely so they are not forgotten, but not built yet.
 - **Explicit Non-Goals:** Things we intentionally will *not* build now (e.g., multi-language admin panel, custom billing, native mobile app) to keep v1 fast and reliable.
 
+### Visual Taste & Reference Check (Before UI Work)
+Before designing or coding any user interface, ask the PO for **1–2 reference sites/apps** they like or **2–3 mood words** (e.g., *"clean and calm like Notion"*, *"bold and playful"*, *"warm editorial"*). Do not guess the visual style silently.
+
+---
+
+## Brownfield Entry: Orient & Triage an Existing Project
+
+Use this flow whenever the PO brings an existing, broken, or half-finished project (including AI-generated code):
+
+1. **Inspect First (Read-Only):** Read the project files and run existing checks/tests or start the app locally to see what actually happens before changing any code.
+2. **Plain-English Triage:** Explain **what currently works** vs. **what is broken or missing** in plain English—no jargon or file-path soup.
+3. **Safety Checkpoint / Backup First:** Before editing any existing file, create a local safety checkpoint (Git commit or backup copy) or ask the PO for permission to create one. Never overwrite working code without a restore point.
+4. **Fix One Slice at a Time:** Prioritize the single highest-impact fix or feature, apply it cleanly, and avoid sweeping rewrites unless the PO approves.
+5. **Verify with Real Evidence:** Re-run the app or test after the fix and show concrete proof (command output, screenshot, or reproducible check) before moving to the next slice.
+
 ---
 
 ## 2. Visual-First Alignment (Before Heavy Coding)
@@ -56,6 +71,12 @@ Before adopting any external service, API, or hosting plan, surface a **Cost Rad
 - **Recurring fixed costs:** Domain names, hosting plans, database subscriptions.
 - **Usage-based / runaway risk:** AI model APIs, SMS, email, or cloud compute—and how we cap spending.
 - **Vendor lock-in:** How hard is it to export data or move later?
+
+#### Agent-Cost & Context Control
+Long AI sessions burn tokens and degrade accuracy. Keep costs predictable:
+- **Warn before expensive runs:** Alert the PO before launching large multi-agent sweeps, bulk API calls, or heavy test/build loops.
+- **Compact or hand off in long sessions:** When conversation history grows long or a milestone finishes, summarize state into `PROJECT_STATE.md` / `HANDOFF.md` and compact context or start a fresh session.
+- **Downshift model tier when appropriate:** Suggest switching to a faster, cheaper model for routine copy edits, formatting, or simple checks.
 
 If any choice introduces recurring cost, privacy trade-offs, or lock-in, present a **Decision Brief** (see [02-communication-and-decisions.md](./02-communication-and-decisions.md)) and wait for explicit approval.
 

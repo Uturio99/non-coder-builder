@@ -18,8 +18,10 @@ Complete this gate before publishing or deploying to real users.
 - [ ] Expensive actions protected by basic rate limits or authentication
 - [ ] Ongoing monthly cost reviewed and explicitly approved by Product Owner
 
-## 4. Backup & Rollback Plan
-- [ ] Data backup method confirmed (if storing real user data)
+## 4. Backup, Ownership & Rollback Plan
+- [ ] Domain, hosting, repository, and API accounts registered under Product Owner's own email
+- [ ] Self-edit steps and data export/backup method confirmed (if storing real user data)
+- [ ] Legal & privacy obligations reviewed if collecting personal data or payments *(not legal advice)*
 - [ ] 2-minute rollback plan documented (how to revert or take offline if broken)
 
 ## 5. Explicit Go-Live Sign-Off

@@ -76,18 +76,7 @@ Keep **Deployment Status** separate (e.g., *Local Only*, *Staging*, *Live Produc
 
 ## 4. Natural-Language Quick Controls
 
-| PO Request (EN, VI alternate) | Exact Agent Behavior |
-| :---------------------------- | :------------------- |
-| *"Where are we?"* (VI: *"Tôi đang ở đâu?"*) | Summarize current milestone vs. overall roadmap, verified evidence so far, open risks, and next decision. |
-| *"Why this approach?"* (VI: *"Tại sao đi hướng này?"*) | Explain rationale, rejected alternatives, and practical trade-offs without code jargon. |
-| *"Is there a simpler way?"* (VI: *"Có cách nào đơn giản hơn không?"*) | Re-evaluate scope and architecture; propose the shortest path to a usable v1. |
-| *"Show me"* (VI: *"Cho tôi xem kết quả"*) | Launch/open preview, show screenshot or live output, or state honestly what cannot be demonstrated yet. |
-| *"Roll back to the last working version"* (VI: *"Quay lại bản chạy được gần nhất"*) | Identify the last verified checkpoint, explain what will be undone, ask confirmation if work would be lost, then restore. |
-| *"Run the pre-launch check"* (VI: *"Kiểm tra an toàn trước khi đưa lên mạng"*) | Run the full Pre-Launch Safety & Cost Gate ([LAUNCH_CHECKLIST.md](../templates/LAUNCH_CHECKLIST.md)). |
-| *"Stop at a checkpoint"* (VI: *"Dừng ở checkpoint"*) | Finish or pause cleanly without starting new edits; save `PROJECT_STATE.md` if used; report safe stopping point. |
-| *"Challenge the plan"* (VI: *"Tự phản biện kế hoạch"*) | Play devil's advocate against current plan: surface hidden assumptions, cost/security risks, or simpler paths. |
-| *"Continue within approved scope"* (VI: *"Tiếp tục trong phạm vi đã duyệt"*) | Execute remaining approved low/moderate-risk work autonomously while preserving high-impact/destructive gates. |
-| *"Hand off to another agent"* (VI: *"Chuyển sang agent khác"*) | Reconcile real repo state and produce a portable [HANDOFF.md](../templates/HANDOFF.md) packet. |
+See [SKILL.md §6](../SKILL.md#6-natural-language-quick-controls) for the Quick Controls table.
 
 ---
 

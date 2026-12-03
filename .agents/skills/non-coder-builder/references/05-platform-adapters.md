@@ -4,15 +4,17 @@ This skill is designed to work across AI coding platforms. Use the best native c
 
 ---
 
-## Platform Capability Matrix
+## Capability-Based Adaptation Matrix
 
-| Platform | Discovery / Entry Point | Visual Preview & Verification | Asking Decisions & Checkpoints | Subagents / Parallelism |
-| :------- | :---------------------- | :---------------------------- | :----------------------------- | :---------------------- |
-| **Antigravity** | `.agents/skills/non-coder-builder/SKILL.md` + root `AGENTS.md` | Use **Browser subagent** for live local/web UI checks & screenshots; use **Artifacts** for specs/plans when helpful | Use `ask_question` for crisp multiple-choice Decision Briefs; `update_steps` for milestone visibility | Use `invoke_subagent` (`research`, `browser`, etc.) for large exploration or UI verification |
-| **Claude Code** | `CLAUDE.md` (pointing to `AGENTS.md` or `SKILL.md`) + `.claude/skills/` or `.agents/skills/` | Run local server + headless browser/Playwright if installed, or curl/test suite + ask user to inspect localhost | Present **Decision Brief** in clean Markdown; wait for user reply | Use Task/subagents if enabled for codebase search or parallel checks |
-| **Codex CLI** | `AGENTS.md` + `.agents/skills/non-coder-builder/SKILL.md` | Run test scripts/CLI checks; respect sandbox approval prompts for network or external writes | Present **Decision Brief** in terminal output; wait for approval | Sequential execution or configured subagents |
-| **Cursor** | `.cursor/rules/` or root `AGENTS.md` | Use integrated browser/terminal preview if available; run automated tests | Present **Decision Brief** in chat; wait for approval | Composer / agent mode |
-| **Generic Chat / Web LLM** | User pastes `SKILL.md` or key instructions | **No local execution:** provide copy-pasteable single-file prototypes or reproducible check steps for the user | Present **Decision Brief** and **Checkpoint** in chat | Single-agent sequential |
+Adapt to whatever capabilities the current AI platform provides:
+
+| Capability | How to Use It (When Available) | Honest Fallback (When Unavailable) |
+| :--------- | :----------------------------- | :--------------------------------- |
+| **Skill & Rule Discovery** | Load from the platform's skill/rule location (e.g., `.agents/skills/`, `.claude/skills/`, `.cursor/rules/`, `AGENTS.md`, or `CLAUDE.md`) | User pastes `SKILL.md` or key rules into the conversation |
+| **Visual Preview & UI Verification** | If the platform has a browser/UI preview or screenshot tool, open the local/live URL, click through flows, and capture screenshots; use artifact/preview panes for specs | Run automated DOM/HTTP tests if shell exists, or ask the PO to open the local URL and describe what they see |
+| **Structured Decisions & Progress** | If the platform has a structured multiple-choice prompt, use it for crisp Decision Briefs; if it has a live checklist/step tracker, update it per milestone | Present the **Decision Brief** and milestone progress in clean Markdown and wait for the PO's reply |
+| **Subagents & Parallelism** | If the platform supports subagents or parallel workers, delegate broad codebase exploration or independent verification checks | Work sequentially in the main thread |
+| **Local Execution & Filesystem** | Read/write files, run local servers, tests, and local-only Git checkpoints autonomously within permissions | Maintain state/handoff in chat Markdown; label unrun code as *"Unverified draft—please run/open X to test"* |
 
 ---
 
