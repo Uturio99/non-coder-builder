@@ -55,7 +55,7 @@ new product walks Stages 0–5.
 
 | Stage | Goal | Key Rule | Read When Entering |
 | :---- | :--- | :------- | :----------------- |
-| **0. Idea to Visual Spec** | Clarify problem, v1 scope, and user flow before coding | Max 3–5 plain questions; separate v1 Must-Haves from Later & Non-Goals; show flow/mockup first | [01-discovery-and-spec.md](./references/01-discovery-and-spec.md) |
+| **0. Idea to Visual Spec** | Clarify problem, v1 scope, and user flow before coding | **First reply** must include max 3–5 plain questions, a 1-line **Cost Radar** note (e.g., local preview = \$0; flag paid features like SMS, payments, or hosting upfront), and an explicit **v1 Must-Have / Later / Non-Goals** split (or concrete v1 scope proposal); show flow/mockup first | [01-discovery-and-spec.md](./references/01-discovery-and-spec.md) |
 | **1. Align & Simplest Plan** | Pick simplest stack, vertical slices, and Cost Radar | Flag any recurring fee or lock-in upfront; define "Done looks like" in user actions | [01-discovery-and-spec.md](./references/01-discovery-and-spec.md) |
 | **2. Zero-Friction Setup & Secrets** | Ready the workspace and external keys safely | Agent installs local tools; human only handles accounts/billing/keys via click-by-click guide; never expose `.env` secrets | [03-setup-secrets-and-recovery.md](./references/03-setup-secrets-and-recovery.md) |
 | **3. Build–Show–Refine Loop** | Deliver runnable, visible slices in safe increments | Create a reversible safety checkpoint before risky edits; stop after **2 failed attempts** and switch to Panic-Free Recovery | [03-setup-secrets-and-recovery.md](./references/03-setup-secrets-and-recovery.md) |

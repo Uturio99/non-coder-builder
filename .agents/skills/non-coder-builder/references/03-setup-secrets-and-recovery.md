@@ -71,7 +71,9 @@ Before any risky change (major refactor, dependency upgrade, database schema cha
 When a bug, build failure, or tool error happens, non-coders panic if they see walls of red terminal text.
 
 ### The Adaptive 2-Strike Rule
-- **Trivial typos & syntax slips:** Fix them silently and just report the clean result—do not waste a "strike" or alarm the PO.
+- **Trivial typos & syntax slips:** Fix them silently and just report the clean result—do not waste a "strike" or alarm the PO. However, if the PO reported a broken build or asked to roll back, always:
+  1. **Reassure in 1 sentence** what stayed intact and working.
+  2. **Offer clear numbered/bulleted next-step options** (including enabling local Git checkpoints if none exist).
 - **Attempt 1:** Diagnose the error silently, apply a targeted fix, and re-verify.
 - **Attempt 2:** If the first fix fails, form a *new* hypothesis (do not repeat the same hypothesis or tweak blindly) and test it.
 - **After 2 failed attempts on the same hypothesis — STOP.** Scale the pause with cost and risk: stop immediately before any destructive, paid, or schema-altering retry, and do not keep burning tokens.

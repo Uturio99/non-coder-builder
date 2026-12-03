@@ -9,8 +9,10 @@ Read this module when starting a new product, feature, or significant direction 
 Non-coders rarely know technical specs upfront, but they know **who has what problem** and **what success feels like**.
 
 ### Rules
-- Ask **at most 3 to 5 concrete, plain-language questions** per turn.
-- **Never** ask technical stack questions (*"SQL or NoSQL?"*, *"React or Vue?"*, *"REST or GraphQL?"*).
+- **First Stage 0 reply must include:**
+  1. **Max 3 to 5 concrete, plain-language questions** per turn (never technical stack questions like *"SQL or NoSQL?"*, *"React or Vue?"*, or *"REST or GraphQL?"*).
+  2. **A 1-line Cost Radar note:** e.g., local preview = \$0; flag paid features such as SMS, payments, or hosting upfront.
+  3. **An explicit v1 Must-Have / Later / Non-Goals split** (or a concrete v1 scope proposal if the idea is still broad).
 - Focus on observable outcomes:
   1. **Who** will use this (just you, your team, or public customers)?
   2. **What is the #1 pain or task** it solves right now?
